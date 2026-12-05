@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch from Scratch</title>
+<meta name="description" content="A first watch, built by hand and logged in public: a gilt NH71 skeleton movement, a gold case, the build order, the escapements explained, and 18 free horology books.">
+<meta property="og:title" content="Watch from Scratch — a skeleton watch, built by hand">
+<meta property="og:description" content="The build diary of a first watch, with the movement explained and every free horology book worth reading.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a first-timer's build journal, patient and exact, written at the bench.
+   IDEA: the page behaves like a manufacturer's technical guide: figures, part callouts, a fixed build order.
+   PICTURE: a live gilt skeleton movement, drawn large, beating at the real rate, with its systems called out.
+   COLOUR and TYPE: the movement's own materials: gilt, blued steel, ruby jewels, on white. Archivo condensed for the guide, Newsreader for the diary.
+   LAYOUT: one long guide; drawing-first opening; bands that run edge to edge; ads and the signup sit between chapters, never inside a tool. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fcfcfa,#111318);--bg2:light-dark(#f2f2ee,#181b21);--ink:light-dark(#15171c,#ecebe6);--muted:light-dark(#5a5f69,#a3a7b0);
+--line:light-dark(#dfe0db,#2b2f37);--gilt:light-dark(#a87a1e,#d9b45a);--blue:light-dark(#2445a6,#8aa6f5);--ruby:light-dark(#a3123a,#f0617f);
+--plate:#1b1e26;--cond:"Archivo",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--serif);overflow-x:clip}
+h1,h2,h3,.cond{font-family:var(--cond);font-stretch:72%;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:14px}h3{font-size:22px;margin-bottom:8px}
+p{margin:0 0 14px;max-width:66ch}a{color:var(--blue);text-underline-offset:3px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.lead{font-size:19px;color:var(--muted)}.small{font-size:14px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px var(--cond);text-decoration:none;cursor:pointer}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
+:where(a,button,input,summary,video):focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.chip{min-height:44px;padding:8px 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px var(--cond);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--cond);color:var(--muted)}td.n,th.n{text-align:right;white-space:nowrap;font-family:var(--cond);font-variant-numeric:tabular-nums}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--muted);font:600 13px var(--cond)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px)}
+.brand{font:800 19px var(--cond);font-stretch:80%;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--gilt)}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav a{flex:none;padding:10px 10px;color:var(--muted);text-decoration:none;font:600 15px var(--cond)}
+.nav a:hover{color:var(--ink)}
+.top .btn{flex:none}
+@media(max-width:700px){.top .btn{display:none}}
+</style>
+<header class="top"><div class="in" style="padding:10px 0;max-width:none;margin:0 max(5vw,16px)">
+<a class="brand" href="#top">Watch from <span>Scratch</span></a>
+<nav class="nav" aria-label="Sections"><a href="#movement">Movement</a><a href="#escapement">Escapements</a><a href="#parts-sec">Parts</a><a href="#sequence">Build order</a><a href="#practice">Practice</a><a href="#library">Library</a><a href="#regulate">Regulate</a><a href="#bench-index">Bench Index</a></nav>
+<a class="btn p" href="#follow">Follow the build</a>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(46px,7.4vw,96px);font-stretch:66%;font-weight:800;line-height:.95;margin-bottom:18px}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:22px 0;border-top:1px solid var(--line)}
+.specs div{padding:12px 0;border-bottom:1px solid var(--line)}
+.specs b{display:block;font:700 26px var(--cond);font-stretch:75%;font-variant-numeric:tabular-nums}
+.specs span{font-size:14px;color:var(--muted)}
+.mv{position:relative;aspect-ratio:1;width:100%;max-width:640px;justify-self:center}
+.mv svg{width:100%;height:100%;display:block;overflow:visible}
+.mv g[data-part]{transition:opacity .25s}
+.mv svg.focus g[data-part]:not(.hl){opacity:.28}
+.mv text{font:600 15px var(--cond);fill:var(--ink)}
+.mv .lead-l{stroke:var(--muted);stroke-width:1}
+.mv .callout{cursor:pointer}
+.mv .callout:focus{outline:none}.mv .callout:focus text{text-decoration:underline}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.mv{order:-1;max-width:520px}}
+@media(max-width:520px){.mv text{font-size:19px}}
+</style>
+<section class="band" id="top" style="padding-top:clamp(20px,3vw,40px)"><div class="in hero">
+<div>
+<p class="small" style="margin-bottom:10px">A build diary · Garrick S3 is the reference, an NH71 is the engine</p>
+<h1>Building my first watch, by hand</h1>
+<p class="lead">No kit shaken together. A gilt skeleton movement, a polished-gold case, a fixed build order and 170 years of free watchmaking books open on the bench. I'm logging every step so you can build one too.</p>
+<div class="row"><a class="btn p" href="#sequence">See the build order</a><a class="btn" href="#library">Open the library</a></div>
+<div class="specs">
+<div><b>NH71A</b><span>Gilt skeleton, 3 hands, no date</span></div>
+<div><b id="hzStat">21,600 vph</b><span>3 Hz, 6 beats a second</span></div>
+<div><b>41 h</b><span>Power reserve from full wind</span></div>
+<div><b>24 jewels</b><span>Diashock, hacking seconds</span></div>
+</div>
+<p class="small">NH70, NH71 and NH72 are one calibre in three finishes (silver, gilt, ruthenium). All are 3-hand with no date, per the official SII technical guide.</p>
+</div>
+<figure class="mv" style="margin:0"><svg id="mvSvg" viewBox="-60 -10 730 620" role="img" aria-labelledby="mvTitle"><title id="mvTitle">A gilt skeleton movement running in real time, with its six systems labelled</title></svg></figure>
+</div></section>
+
+<style>
+.mvctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.detail{border-left:3px solid var(--gilt);padding:4px 0 4px 18px;min-height:190px}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.readout{font:700 22px var(--cond);font-variant-numeric:tabular-nums}
+@media(max-width:760px){.mvctl{grid-template-columns:1fr}}
+</style>
+<section class="band" id="movement" style="background:var(--bg2)"><div class="in">
+<h2>How the movement works</h2>
+<p class="lead">Energy flows one way: barrel, gear train, escapement, balance. The balance doesn't power the watch, it meters it, letting one tooth of the escape wheel through at a time. Tap a system to light it up in the drawing above.</p>
+<div class="mvctl">
+<div>
+<div class="row" id="parts" role="group" aria-label="Movement systems"></div>
+<div class="detail" id="partDetail" aria-live="polite" style="margin-top:18px"></div>
+</div>
+<div>
+<h3>Change the beat</h3>
+<p class="small">The drawing runs at the rate you pick. Mine is fixed at 21,600; the others are here so you can see why a hi-beat sweeps more smoothly.</p>
+<label for="bph" class="readout" id="bphLabel">21,600 vph</label>
+<input type="range" id="bph" min="18000" max="36000" step="1800" value="21600">
+<div class="row" id="presets"></div>
+<p class="small" style="margin-top:12px" id="bphNote"></p>
+<table style="margin-top:8px"><tbody>
+<tr><td>Oils (NH7 guide)</td><td>Moebius 9010, S-6 and S-4, specified per pivot. Don't substitute.</td></tr>
+<tr><td>Lift angle</td><td>53°. Set it in a timegrapher app or amplitude reads wrong.</td></tr>
+<tr><td>Full wind</td><td>About 55 crown turns.</td></tr>
+</tbody></table>
+<p style="margin-top:14px"><a href="https://watch-help.ru/upload/iblock/e7a/v8iy2x4v1pqlx2b8zij8pt2d37eg727r/NH70_TG.pdf" rel="noopener">Official NH7 technical guide (PDF)</a></p>
+</div>
+</div>
+<div class="mvctl" style="margin-top:36px;align-items:center">
+<img src="media/watch-work-plate.jpg" alt="Nineteenth-century engraved plate titled Watch Work, showing eighteen numbered watch parts" loading="lazy" style="width:100%;max-height:520px;object-fit:contain;border-radius:4px">
+<div><h3>Then and now</h3><p>This 19th-century "Watch Work" plate shows the same cast as the NH71: barrel (2), mainspring (3), fusee (4, replaced today by a going barrel), centre and third wheels (9–11), escape wheel (12, 14) and balance with hairspring (13). Glasgow (1885) and Britten (1881) label them almost identically.</p><p>The vocabulary hasn't changed in 140 years, which is why the old books in the library still work at a modern bench.</p><p class="small">Plate: public domain.</p></div>
+</div>
+</div></section>
+
+<style>
+.ad{margin:0 auto;max-width:970px;text-align:center}
+.ad .lbl{font:500 12px var(--cond);color:var(--muted);margin-bottom:6px;text-align:left}
+.ad .slot{min-height:120px;display:grid;place-items:center;border:1px dashed var(--line);border-radius:6px}
+.ad ins{display:block;width:100%}
+.house{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;width:100%;padding:18px 22px;text-align:left}
+.house p{margin:0;font:600 18px var(--cond);font-stretch:85%}
+</style>
+<div class="band" style="padding-block:20px"><aside class="ad" data-ad="afterMovement" aria-label="Advertisement"></aside></div>
+
+<style>
+.esc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:22px}
+.esc video{width:100%;max-height:440px;background:#fff;border:1px solid var(--line);border-radius:4px;object-fit:contain}
+.tag{display:inline-block;font:600 13px var(--cond);color:var(--gilt);margin-bottom:6px}
+@media(max-width:760px){.esc{grid-template-columns:1fr}}
+</style>
+<section class="band" id="escapement"><div class="in">
+<h2>Escapement lab</h2>
+<p class="lead">Four escapements, four real animations. Start with the Swiss lever, the one inside both of my movements.</p>
+<div class="row" id="escTabs" role="tablist" aria-label="Escapements"></div>
+<div class="esc" id="escPanel"></div>
+</div></section>
+
+<style>
+.parts{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.decision{background:var(--bg2);border-radius:6px;padding:20px 22px}
+.decision label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer}
+.decision input{width:20px;height:20px;margin-top:4px;accent-color:var(--blue)}
+.photo-slot{aspect-ratio:3/2;border:1px dashed var(--line);border-radius:6px;display:grid;place-items:center;padding:20px;text-align:center;color:var(--muted);font-size:15px;margin-top:18px}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px;border-top:1px solid var(--line);padding-top:22px}
+.tools ul{margin:0;padding-left:18px}.tools li{margin:4px 0}
+@media(max-width:860px){.parts,.tools{grid-template-columns:1fr}}
+</style>
+<section class="band" id="parts-sec" style="background:var(--bg2)"><div class="in">
+<h2>What I bought</h2>
+<p class="lead">The real cart, not a generic list. Case parts from Namoki (Singapore), tools from Taobao, ordered late November 2026.</p>
+<div class="parts">
+<div>
+<table class="stack"><thead><tr><th>Part</th><th>Why it's here</th><th class="n">Price</th></tr></thead><tbody id="partRows"></tbody></table>
+<p class="small" style="margin-top:12px">My cart had the caseback twice. You need one. The NH71 has central seconds only, so ignore any dial with a small-seconds window at 6.</p>
+</div>
+<div>
+<div class="decision">
+<h3>The one open decision: dial or chapter ring?</h3>
+<label><input type="radio" name="dial" value="ring" checked><span><b class="cond" style="font-size:18px">Chapter ring only</b><br>No dial. The gilt movement is the face, the closest look to a Garrick S3. This is my pick.</span></label>
+<label><input type="radio" name="dial" value="dial"><span><b class="cond" style="font-size:18px">Blue lattice dial</b><br>Better contrast and easier to read, but it hides most of the gilt you paid extra for.</span></label>
+<p class="small" id="dialNote" style="margin:6px 0 0"></p>
+</div>
+<div class="photo-slot">Bench photo goes here once the movement arrives: my own hands, my own parts.</div>
+</div>
+</div>
+<div class="tools">
+<div><h3>Hands and crystal</h3><ul><li>Hand setter, tips Ø1.5 / 1.0 / 0.4 · ¥102</li><li>Hand remover pair · ¥17.90</li><li>Crystal press · ¥27</li><li>Dial protector (Bergeon 6938 type) · ¥8.80</li></ul></div>
+<div><h3>Handling and cleaning</h3><ul><li>Base kit: drivers, tweezers, blower, case wrench · ¥53.90</li><li>Rodico 6033 · ¥42; finger cots · ¥30</li><li>Movement holder ring · ¥14; 5× loupe · ¥49.50</li></ul></div>
+<div><h3>Care and finishing</h3><ul><li>Silicone grease · ¥10</li><li>Needle files · ¥18.81; flush cutter · ¥9.39</li><li>Grey suede strap, 22 mm · ¥39 (get a gold buckle)</li></ul><p class="small" style="margin-top:8px">Tools total about ¥479 before shipping.</p></div>
+</div>
+</div></section>
+
+<style>
+.steps{counter-reset:s;margin-top:18px;border-top:1px solid var(--line)}
+.steps details{border-bottom:1px solid var(--line)}
+.steps summary{list-style:none;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 0;cursor:pointer;min-height:44px}
+.steps summary::-webkit-details-marker{display:none}
+.steps .num{font:800 34px var(--cond);font-stretch:66%;color:var(--gilt);font-variant-numeric:tabular-nums}
+.steps .t{font:700 21px var(--cond);font-stretch:80%}.steps .k{display:block;font-size:14px;color:var(--muted);font-family:var(--serif)}
+.steps .done{font:600 13px var(--cond);color:var(--muted)}
+.steps details>div{padding:0 0 18px 70px}
+.steps details[open] .t{color:var(--blue)}
+@media(max-width:600px){.steps summary{grid-template-columns:40px minmax(0,1fr)}.steps .done{display:none}.steps details>div{padding-left:0}}
+</style>
+<section class="band" id="sequence"><div class="in">
+<h2>The build order</h2>
+<p class="lead">Practise on the ST3600 first, then do this once, slowly. First casing takes 30 to 60 minutes. Tick a step when you finish it; your ticks stay in this browser.</p>
+<div class="steps" id="steps"></div>
+<p class="small" id="stepCount" style="margin-top:12px"></p>
+</div></section>
+
+<style>
+.follow{background:var(--blue);color:#fff}
+.follow .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.follow h2{color:#fff}.follow p{color:#dfe6fb}
+.follow form{display:flex;flex-wrap:wrap;gap:10px}
+.follow input[type=email]{flex:1 1 220px;min-height:48px;padding:10px 14px;border-radius:6px;border:0;font:16px var(--serif);color:#15171c;background:#fff}
+.follow button{min-height:48px;padding:10px 20px;border-radius:6px;border:2px solid #fff;background:transparent;color:#fff;font:700 16px var(--cond);cursor:pointer}
+.follow button:hover{background:#fff;color:var(--blue)}
+.follow .msg{flex-basis:100%;font-size:15px;min-height:1.5em;margin:0}
+@media(max-width:760px){.follow .in{grid-template-columns:1fr}}
+</style>
+<section class="band follow" id="follow"><div class="in">
+<div><h2>Follow the build</h2><p>One email per diary entry: what went in, what went wrong, what it cost. When a new independent maker is scored on the Bench Index, you get that too. No sponsors in the emails.</p></div>
+<form id="kitForm" novalidate>
+<label for="email" class="small" style="color:#dfe6fb;flex-basis:100%">Email address</label>
+<input type="email" id="email" name="email_address" autocomplete="email" required placeholder="you@example.com">
+<button type="submit">Send me each entry</button>
+<p class="msg" id="kitMsg" role="status"></p>
+</form>
+</div></section>
+
+<style>
+.vs td:first-child{font:600 15px var(--cond);color:var(--muted);width:24%}
+</style>
+<section class="band" id="practice"><div class="in">
+<h2>Practise on an ST3600K first</h2>
+<p class="lead">Sea-Gull's skeletonised clone of the ETA/Unitas 6497. It's big, hand-wound and forgiving, and it can't go in the NMK904 case. It's a teacher, not a spare.</p>
+<div class="scroll"><table class="vs" style="min-width:520px"><thead><tr><th></th><th>ST3600 / ST3600K (practice)</th><th>NH71A (build)</th></tr></thead><tbody>
+<tr><td>Size</td><td>37.2 × 4.5 mm</td><td>27.4 × 5.32 mm</td></tr>
+<tr><td>Winding</td><td>Hand-wound, about 46 h</td><td>Automatic and hand-wind, over 41 h</td></tr>
+<tr><td>Seconds</td><td>Small seconds at 9</td><td>Central seconds, hacking</td></tr>
+<tr><td>Jewels, rate</td><td>17 jewels, 21,600 vph</td><td>24 jewels, 21,600 vph</td></tr>
+<tr><td>Parts map</td><td>ETA 6497-2 guide: names and positions match, part numbers don't</td><td>SII NH7 guide, exact</td></tr>
+<tr><td>Buy which</td><td>The K version is the same movement with the plates cut away. Swap the plain one (about ¥150) for it; don't buy both. Around ¥260, unconfirmed.</td><td></td></tr>
+</tbody></table></div>
+<div class="row" style="margin-top:18px">
+<a class="btn" href="https://portal.eta.ch/en/technicaldocuments/index/pdf/id/1632/" rel="noopener">ETA 6497-2 guide (PDF)</a>
+<a class="btn" href="https://caseandcaliber.com/eta-6497-disassembly/" rel="noopener">6497 strip-down on an ST3600</a>
+<a class="btn" href="https://v2.tl-watchmaking.com/en/journal/how-to-reassemble-and-oil-a-watch-movement-6497/" rel="noopener">Reassemble and oil a 6497</a>
+<a class="btn" href="https://manuals.plus/asin/B0F1YBW8QJ.pdf" rel="noopener">ST3600 manual</a>
+</div>
+</div></section>
+
+<style>
+.lib{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:20px}
+.book{padding:20px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.book .by{font:500 14px var(--cond);color:var(--gilt)}
+.book h3{font-size:21px;margin:0}
+.book p{font-size:16px;color:var(--muted);margin:0;flex:1}
+.book .links{display:flex;flex-wrap:wrap;gap:6px 16px;font:600 15px var(--cond)}
+.lib .ad{grid-column:1/-1;padding:18px 0;border-top:1px solid var(--line)}
+.saunier{margin-top:26px;background:var(--bg2);padding:20px 22px;border-radius:6px}
+@media(max-width:900px){.lib{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.lib{grid-template-columns:1fr}}
+</style>
+<section class="band" id="library" style="background:var(--bg2)"><div class="in">
+<h2>The library: 18 free sources</h2>
+<p class="lead">Public-domain books as full texts, manufacturer guides from SII and ETA, and the web guides worth bookmarking. Start with Hood.</p>
+<div class="row" id="libFilters" role="group" aria-label="Filter the library"></div>
+<div class="lib" id="lib"></div>
+<div class="saunier"><h3>Saunier's Treatise (960 pages, 55 MB)</h3><p>The deepest theory book in the set: gearing, escapements, balances, working metals, coloured plates. Too big to read on a phone; download it on a desktop.</p><a class="btn" href="http://rexresearch1.com/Horology/Treatise%20on%20modern%20horology%20in%20theory%20and%20practice.pdf" rel="noopener">Open the Treatise (PDF, 55 MB)</a></div>
+</div></section>
+
+<style>
+.reg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.rate{font:800 clamp(48px,8vw,84px) var(--cond);font-stretch:66%;font-variant-numeric:tabular-nums;line-height:1}
+.gauge{position:relative;height:14px;border-radius:7px;background:var(--line);margin:14px 0 6px;overflow:hidden}
+.gauge i{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--blue) 30%,transparent)}
+.gauge b{position:absolute;top:-3px;width:4px;height:20px;background:var(--ink);border-radius:2px;transform:translateX(-2px)}
+.rules li{margin:8px 0}
+@media(max-width:760px){.reg{grid-template-columns:1fr}}
+</style>
+<section class="band" id="regulate"><div class="in">
+<h2>Regulate it, after it's built</h2>
+<p class="lead">Wear it for a week first. Then measure over 24 hours and nudge: tiny movements, re-measure, repeat.</p>
+<div class="reg">
+<div>
+<label for="rate" class="small">Seconds gained (+) or lost (−) in 24 hours</label>
+<div class="rate" id="rateOut">+18 s/day</div>
+<div class="gauge" aria-hidden="true"><i id="gTarget"></i><b id="gMark"></b></div>
+<div class="small" style="display:flex;justify-content:space-between"><span>−60</span><span>target 0 to +10</span><span>+60</span></div>
+<input type="range" id="rate" min="-60" max="60" value="18">
+<p id="rateAdvice" style="font-size:18px"></p>
+<p class="small">Factory spec (TMI): −20 to +40 s/day. Healthy amplitude: 250–310°. Source: Rotate Watches' NH35/NH36 regulation guide.</p>
+</div>
+<div><h3>Rules that save movements</h3><ul class="rules">
+<li>Regulator arm: towards F is faster, towards S is slower. Hair-thin nudges only.</li>
+<li>Beat error first, rate second. Leave the stud arm alone unless you know why you're moving it.</li>
+<li>If it suddenly runs very fast, demagnetise before you regulate.</li>
+<li>Hands: protect the movement face, press, never hammer.</li>
+<li>Stem: cut 1 mm, then 0.5 mm or less at a time, test-fitting between cuts. You can cut more; you can't cut less.</li>
+<li>Photograph every stage of a strip-down. Future you is a stranger.</li>
+</ul>
+<div class="row"><a class="btn" href="https://rotatewatches.com/blogs/blog/how-to-regulate-nh35-or-nh36-movement" rel="noopener">Regulation walkthrough</a><a class="btn" href="https://www.handson.watch/guides/nh35-casing" rel="noopener">Casing and stem cutting</a><a class="btn" href="https://movementbench.com/request" rel="noopener">Movement Bench 3D + timegrapher</a></div>
+</div>
+</div>
+</div></section>
+
+<div class="band" style="padding-block:20px;background:var(--bg2)"><aside class="ad" data-ad="beforeIndex" aria-label="Advertisement"></aside></div>
+
+<style>
+.bi{background:var(--plate);color:#ecebe6}
+.bi .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.bi h2{color:#fff}.bi p{color:#b9bcc4}.bi a.btn{background:#d9b45a;border-color:#d9b45a;color:#1b1e26}
+.axes div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:12px;align-items:center;padding:7px 0;font:600 16px var(--cond)}
+.axes i{display:block;height:10px;border-radius:5px;background:#d9b45a}
+.axes span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:#b9bcc4}
+@media(max-width:760px){.bi .in{grid-template-columns:1fr}}
+</style>
+<section class="band bi" id="bench-index"><div class="in">
+<div>
+<h2>Where this goes next: the Bench Index</h2>
+<p>Building one watch teaches you what an hour of hand finishing is worth. The Bench Index uses that eye on independent watchmakers: each maker scored out of 100 on six axes, with the weights published before any score.</p>
+<p>The rule that keeps it honest: readers pay, makers never do. No maker in the Index can buy an ad, a post or a placement.</p>
+<div class="row"><a class="btn" id="biLink" href="#follow">Get the Index by email</a></div>
+</div>
+<div><h3 style="color:#fff">The six axes and their weights</h3><div class="axes" id="axes"></div><p class="small" style="color:#8f939c;margin-top:10px">Temperature scores highest at 50: a watch nobody wants and one everybody wants are both bad places for a buyer to stand.</p></div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line)}
+footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+footer p{font-size:15px;color:var(--muted)}footer h3{font-size:19px}
+@media(max-width:760px){footer .in{grid-template-columns:1fr}}
+</style>
+<footer class="band"><div class="in">
+<div id="disclosure"><h3>How this site pays for itself</h3>
+<p>Display ads, served by Google. Watch brands I score, dealers and grey-market sellers are blocked from appearing here. Every part in this build was bought at full price with my own money. There are no affiliate links on this site; if that ever changes, the link will say so.</p>
+<p>Ads never sit inside the tools, and the build order, library and calculators stay free.</p></div>
+<div><h3>Sources and licences</h3>
+<p>Books: Internet Archive and Project Gutenberg (public domain). Technical guides: SII / Time Module Inc. and ETA SA, freely distributed. Animations via Wikimedia Commons and Wikibooks: Swiss lever and Graham deadbeat by Mario Frasca (CC BY-SA); anchor by Chetvorno (CC0); co-axial by Adithyamc Gaming (CC BY-SA); lever diagram by Fred the Oyster (CC BY-SA). NH71 specs checked against the NH7 Technical Guide v01 and Caliber Corner.</p>
+<p>The build: NH71 gilt · NMK904 polished gold · chapter ring · grey suede, 22 mm.</p></div>
+</div></footer>
+
+<script>
+{
+/* ===== Site settings: fill these in before going live ===== */
+const SITE={
+  benchIndexUrl:'',          // e.g. 'https://benchindex.com' once the domain is live
+  kitFormId:'',              // Kit (ConvertKit) form ID, e.g. '1234567'
+  adsenseClient:'',          // e.g. 'ca-pub-0000000000000000'
+  adSlots:{afterMovement:'',inLibrary:'',beforeIndex:''} // AdSense ad-unit IDs
+};
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ===== The movement drawing ===== */
+const GILT='#d4ad55',GILT_D='#9c7a2c',GILT_L='#f2d98f',RUBY='#c0163f',BLUE='#3a5fd0',STEEL='#c9cdd4';
+function gearPath(cx,cy,r,n,depth){let d='';const st=2*Math.PI/n;for(let i=0;i<n;i++){const a=i*st;const pts=[[r-depth,a],[r,a+st*.2],[r,a+st*.5],[r-depth,a+st*.7]];pts.forEach(([rr,aa],j)=>{d+=(i===0&&j===0?'M':'L')+(cx+rr*Math.cos(aa)).toFixed(1)+' '+(cy+rr*Math.sin(aa)).toFixed(1)})}return d+'Z'}
+function escPath(cx,cy,r,n){let d='';const st=2*Math.PI/n;for(let i=0;i<n;i++){const a=i*st;[[r*.78,a],[r,a+st*.15],[r*.8,a+st*.55]].forEach(([rr,aa],j)=>{d+=(i===0&&j===0?'M':'L')+(cx+rr*Math.cos(aa)).toFixed(1)+' '+(cy+rr*Math.sin(aa)).toFixed(1)})}return d+'Z'}
+function wheel(cx,cy,r,n,spokes){let s=`<path d="${gearPath(cx,cy,r,n,Math.max(3,r*.08))}" fill="${GILT}" stroke="${GILT_D}" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="${r*.78}" fill="var(--plate)"/>`;for(let i=0;i<spokes;i++){const a=i*Math.PI*2/spokes;s+=`<line x1="${cx}" y1="${cy}" x2="${cx+r*.8*Math.cos(a)}" y2="${cy+r*.8*Math.sin(a)}" stroke="${GILT}" stroke-width="${Math.max(3,r*.09)}" stroke-linecap="round"/>`}return s+`<circle cx="${cx}" cy="${cy}" r="${Math.max(5,r*.16)}" fill="${GILT_D}"/>`}
+const jewel=(x,y,r=6)=>`<circle cx="${x}" cy="${y}" r="${r+3}" fill="${GILT_L}"/><circle cx="${x}" cy="${y}" r="${r}" fill="${RUBY}"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.3}" fill="#ff9fb4" opacity=".8"/>`;
+const bridge=(x1,y1,x2,y2,w=24)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${GILT_D}" stroke-width="${w+3}" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${GILT}" stroke-width="${w}" stroke-linecap="round"/><line x1="${x1}" y1="${y1-w*.22}" x2="${x2}" y2="${y2-w*.22}" stroke="${GILT_L}" stroke-width="2" stroke-linecap="round" opacity=".7"/>`;
+const C=300;
+const P={barrel:[210,222,78],center:[300,300,52],third:[392,236,40],fourth:[424,336,32],escape:[378,418,24],fork:[330,446],balance:[236,446,58]};
+let svg=`<defs><radialGradient id="caseG" cx=".35" cy=".3"><stop offset="0" stop-color="${GILT_L}"/><stop offset=".6" stop-color="${GILT}"/><stop offset="1" stop-color="${GILT_D}"/></radialGradient></defs>`;
+svg+=`<circle cx="${C}" cy="${C}" r="292" fill="url(#caseG)"/><circle cx="${C}" cy="${C}" r="270" fill="var(--plate)"/>`;
+svg+=`<g data-part="keyless"><rect x="568" y="286" width="30" height="28" rx="4" fill="url(#caseG)" stroke="${GILT_D}"/>${[0,1,2,3,4].map(i=>`<line x1="${574+i*5}" y1="288" x2="${574+i*5}" y2="312" stroke="${GILT_D}"/>`).join('')}<line x1="470" y1="300" x2="568" y2="300" stroke="${STEEL}" stroke-width="5"/><path d="M470 300 L452 318 L432 318" fill="none" stroke="${STEEL}" stroke-width="4"/></g>`;
+svg+=`<g data-part="barrel"><g id="rBarrel">${wheel(...P.barrel,72,6)}<path d="${Array.from({length:60},(_,i)=>{const a=i*.42,r=14+i*.95;return(i?'L':'M')+(P.barrel[0]+r*Math.cos(a)).toFixed(1)+' '+(P.barrel[1]+r*Math.sin(a)).toFixed(1)}).join('')}" fill="none" stroke="${STEEL}" stroke-width="1.6" opacity=".9"/></g></g>`;
+svg+=`<g data-part="train"><g id="rCenter">${wheel(...P.center,64,4)}</g><g id="rThird">${wheel(...P.third,48,5)}</g><g id="rFourth">${wheel(...P.fourth,40,4)}</g></g>`;
+svg+=`<g data-part="escapement"><g id="rEscape"><path d="${escPath(...P.escape,15)}" fill="${STEEL}" stroke="#8b919b"/><circle cx="${P.escape[0]}" cy="${P.escape[1]}" r="7" fill="var(--plate)"/></g><g id="rFork"><path d="M${P.fork[0]} ${P.fork[1]} L${P.fork[0]+44} ${P.fork[1]-18} M${P.fork[0]} ${P.fork[1]} L${P.fork[0]+36} ${P.fork[1]+22} M${P.fork[0]} ${P.fork[1]} L${P.fork[0]-34} ${P.fork[1]+2}" stroke="${STEEL}" stroke-width="6" stroke-linecap="round"/><rect x="${P.fork[0]+38}" y="${P.fork[1]-24}" width="9" height="7" fill="${RUBY}"/><rect x="${P.fork[0]+31}" y="${P.fork[1]+19}" width="9" height="7" fill="${RUBY}"/></g></g>`;
+svg+=`<g data-part="balance"><path d="${Array.from({length:90},(_,i)=>{const a=i*.35,r=6+i*.42;return(i?'L':'M')+(P.balance[0]+r*Math.cos(a)).toFixed(1)+' '+(P.balance[1]+r*Math.sin(a)).toFixed(1)}).join('')}" fill="none" stroke="#7f95d8" stroke-width="1.2"/><g id="rBalance"><circle cx="${P.balance[0]}" cy="${P.balance[1]}" r="${P.balance[2]}" fill="none" stroke="${GILT}" stroke-width="9"/>${[0,1,2].map(i=>{const a=i*2.094;return`<line x1="${P.balance[0]}" y1="${P.balance[1]}" x2="${P.balance[0]+P.balance[2]*Math.cos(a)}" y2="${P.balance[1]+P.balance[2]*Math.sin(a)}" stroke="${GILT}" stroke-width="5"/>`}).join('')}${[0,1,2,3,4,5].map(i=>{const a=i*1.047+.5;return`<circle cx="${P.balance[0]+P.balance[2]*Math.cos(a)}" cy="${P.balance[1]+P.balance[2]*Math.sin(a)}" r="3.5" fill="${GILT_L}"/>`}).join('')}</g></g>`;
+svg+=`<g data-part="bridges">${bridge(120,170,470,170,26)}${bridge(470,170,470,400,22)}${bridge(236,446,92,410,24)}${bridge(210,222,300,300,20)}</g>`;
+svg+=[[210,222],[300,300],[392,236],[424,336],[378,418],[330,446],[236,446],[470,170],[120,170],[92,410]].map(([x,y],i)=>jewel(x,y,i===1?8:6)).join('');
+let ring=`<circle cx="${C}" cy="${C}" r="270" fill="none" stroke="${GILT}" stroke-width="22" opacity=".92"/>`;
+for(let i=0;i<60;i++){const a=i*Math.PI/30,r1=i%5?262:256,r2=278;ring+=`<line x1="${C+r1*Math.sin(a)}" y1="${C-r1*Math.cos(a)}" x2="${C+r2*Math.sin(a)}" y2="${C-r2*Math.cos(a)}" stroke="${i%5?GILT_D:'#2a2214'}" stroke-width="${i%5?1.2:3.4}"/>`}
+svg+=`<g data-part="ring">${ring}</g>`;
+const hand=(id,len,w,col,tip)=>`<g id="${id}"><line x1="${C}" y1="${C+18}" x2="${C}" y2="${C-len}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>${tip?`<circle cx="${C}" cy="${C-len+tip*2.4}" r="${tip}" fill="none" stroke="${col}" stroke-width="${w*.7}"/>`:''}</g>`;
+svg+=`<g id="hands">${hand('hH',150,8,BLUE,13)}${hand('hM',222,6,BLUE,10)}${hand('hS',240,2.4,RUBY,0)}<circle cx="${C}" cy="${C}" r="9" fill="${BLUE}"/><circle cx="${C}" cy="${C}" r="3" fill="${GILT_L}"/></g>`;
+/* callouts */
+const CALL=[['barrel','Barrel',P.barrel[0]-40,P.barrel[1]-40,-40,60],['train','Gear train',P.third[0]+30,P.third[1]-30,640,110],['escapement','Escapement',P.escape[0]+20,P.escape[1]+14,640,520],['balance','Balance',P.balance[0]-50,P.balance[1]+30,-40,560],['keyless','Crown',598,306,640,350,'end']];
+svg+=CALL.map(([k,lab,x,y,tx,ty,an])=>`<g class="callout" data-k="${k}" tabindex="0" role="button" aria-label="Show ${lab}"><line class="lead-l" x1="${x}" y1="${y}" x2="${tx}" y2="${ty}"/><circle cx="${x}" cy="${y}" r="4" fill="var(--ink)"/><text x="${tx}" y="${ty+ (ty<300?-8:20)}" text-anchor="${an||(tx<300?'start':'end')}">${lab}</text></g>`).join('');
+const mv=$('#mvSvg');mv.insertAdjacentHTML('beforeend',svg);
+
+/* anatomy */
+const PARTS=[
+{k:'barrel',n:'Barrel and mainspring',b:'Where the power lives. The mainspring coils inside the going barrel and drives the centre wheel as it unwinds: over 41 hours from about 55 crown turns, or from wrist motion through the rotor. The NH7 guide gives it specified oil. Don\'t open it on a first build.'},
+{k:'train',n:'Gear train',b:'Centre, third, fourth, escape wheel. Each wheel and pinion pair trades torque for speed. On the NH71 the seconds hand is central, driven indirectly; the ST3600 instead carries small seconds at 9 on its fourth-wheel arbor.'},
+{k:'escapement',n:'Escapement',b:'A Swiss lever: escape wheel, pallet fork, two ruby pallet stones. Lock, impulse, drop, six times a second. Watch it move in the escapement lab below. Its geometry decides accuracy more than any other single part.'},
+{k:'balance',n:'Balance and hairspring',b:'The timekeeper. It swings at 3 Hz, protected by Diashock. Regulator pins change the hairspring\'s effective length (F and S); the stud sets beat error. Hold it by the rim only: a bent hairspring ends the day.'},
+{k:'keyless',n:'Crown and keyless works',b:'Crown, stem, clutch and setting lever. Pushed in, the crown winds; pulled one click, it sets the time (no date position on an NH71). Cut the stem to the case 1 mm first, then 0.5 mm at a time, and grease it lightly.'},
+{k:'rotor',n:'Rotor (on the back)',b:'The oscillating weight winds in both directions through Seiko\'s Magic Lever, so even small wrist movements count. It sits behind the movement, visible through the gold sapphire caseback; it\'s not in the drawing above, which shows the dial side.'}];
+let curPart='';
+function showPart(k){curPart=k;const p=PARTS.find(x=>x.k===k);$('#partDetail').innerHTML=`<h3>${p.n}</h3><p style="margin:0">${p.b}</p>`;
+ $$('#parts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ mv.classList.toggle('focus',k!=='rotor');$$('#mvSvg g[data-part]').forEach(g=>g.classList.toggle('hl',g.dataset.part===k));}
+$('#parts').innerHTML=PARTS.map(p=>`<button class="chip" data-k="${p.k}" aria-pressed="false">${p.n}</button>`).join('');
+$$('#parts button').forEach(b=>b.addEventListener('click',()=>showPart(b.dataset.k)));
+$$('.callout').forEach(c=>{const go=()=>{showPart(c.dataset.k);$('#movement').scrollIntoView({behavior:reduce?'auto':'smooth'})};c.addEventListener('click',go);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+showPart('barrel');mv.classList.remove('focus');$$('#mvSvg g[data-part]').forEach(g=>g.classList.remove('hl'));
+
+/* beat rate + animation */
+const PRE=[[18000,'18,000 · vintage'],[21600,'21,600 · mine'],[28800,'28,800 · hi-beat'],[36000,'36,000 · El Primero class']];
+let bph=21600;const t0=performance.now();
+$('#presets').innerHTML=PRE.map(([v,l])=>`<button class="chip" data-v="${v}" aria-pressed="${v===bph}">${l}</button>`).join('');
+function setBph(v){bph=+v;$('#bph').value=v;$('#bphLabel').textContent=bph.toLocaleString('en')+' vph';$('#hzStat').textContent=bph.toLocaleString('en')+' vph';
+ $('#bphNote').textContent=`${bph/3600} beats a second, ${bph/7200} Hz. The seconds hand steps ${bph/3600} times a second.`;
+ $$('#presets button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===bph));}
+$('#bph').addEventListener('input',e=>setBph(e.target.value));
+$$('#presets button').forEach(b=>b.addEventListener('click',()=>setBph(b.dataset.v)));setBph(21600);
+const rot=(id,a,[x,y])=>document.getElementById(id).setAttribute('transform',`rotate(${a.toFixed(2)} ${x} ${y})`);
+function frame(){const el=(performance.now()-t0)/1000,bps=bph/3600,beats=Math.floor(el*bps);
+ const d=new Date(),ms=d.getMilliseconds()/1000,sec=d.getSeconds()+Math.floor(ms*bps)/bps,min=d.getMinutes()+sec/60,hr=d.getHours()%12+min/60;
+ rot('hS',sec*6,[C,C]);rot('hM',min*6,[C,C]);rot('hH',hr*30,[C,C]);
+ if(!reduce){rot('rBalance',Math.sin(el*bps*Math.PI)*150,P.balance);rot('rFork',(beats%2?1:-1)*7,P.fork);rot('rEscape',beats*12,P.escape);
+  rot('rFourth',-beats*1.2,P.fourth);rot('rThird',beats*.3,P.third);rot('rCenter',-el*.1,P.center);rot('rBarrel',el*.02,P.barrel);}
+ requestAnimationFrame(frame);}
+frame();
+
+/* escapements */
+const ESC=[
+{k:'lever',n:'Swiss lever (mine)',tag:'NH71 and ST3600',h:'Swiss lever escapement',b:'An escape-wheel tooth lands on a pallet stone, the fork snaps across, and the balance swings free. On its way back it unlocks the fork, takes a tiny push (the impulse) and lets the next tooth through. Lock, impulse, drop, six times a second at 21,600 vph. The balance is detached for most of its swing, which is why this design won.',c:'Animation: Mario Frasca, Paletteankerhemmung, CC BY-SA, via Wikibooks. Diagram: Fred the Oyster, CC BY-SA.',x:'<p><a href="https://archive.org/download/watchclockescape00phil/watchclockescape00phil.pdf" rel="noopener">Watch and Clock Escapements (Keystone, 1904), about 200 illustrations (PDF)</a></p><img src="media/lever-diagram.svg" alt="Vector diagram of a lever escapement in its first phase" loading="lazy" style="max-height:170px;background:#fff;border-radius:4px;padding:8px">'},
+{k:'anchor',n:'Anchor (recoil)',tag:'Pendulum clocks, 1670s',h:'Anchor escapement',b:'The clock escapement in Denison (1850) and Glasgow (1885). The anchor rocks with the pendulum and the teeth visibly recoil backwards at each beat: wasted energy, but simple and forgiving to make. Understand the recoil here and locking in the lever makes instant sense.',c:'Animation: Chetvorno, CC0, Wikimedia Commons.'},
+{k:'deadbeat',n:'Graham deadbeat',tag:'Precision clocks',h:'Graham deadbeat',b:'George Graham removed the recoil. While locked, the tooth rests on a curved "dead" face concentric with the pallet pivot, so the pendulum isn\'t pushed back. It made regulator clocks accurate, and it\'s the conceptual bridge to proper locking in the lever.',c:'Animation: Mario Frasca, CC BY-SA, Wikimedia Commons.'},
+{k:'coaxial',n:'Co-axial, for contrast',tag:'Daniels and Omega',h:'Co-axial escapement',b:'Not in this build; it\'s here to show what changed. Impulse is given radially with almost no sliding friction, so it needs far less oil. The lever gives a sliding push, the co-axial a near-tangential nudge. That\'s the whole argument in one loop.',c:'Animation: Adithyamc Gaming, CC BY-SA, Wikimedia Commons.'}];
+$('#escTabs').innerHTML=ESC.map((e,i)=>`<button class="chip" role="tab" data-k="${e.k}" aria-selected="${!i}" aria-pressed="${!i}">${e.n}</button>`).join('');
+function showEsc(k){const e=ESC.find(x=>x.k===k);
+ $('#escPanel').innerHTML=`<video src="media/${e.k}.mp4" poster="media/${e.k}.jpg" ${reduce?'controls':'autoplay'} muted loop playsinline preload="metadata" aria-label="Animation of the ${e.h.toLowerCase()}"></video><div><span class="tag">${e.tag}</span><h3 style="font-size:28px">${e.h}</h3><p>${e.b}</p><p class="small">${e.c}</p>${e.x||''}</div>`;
+ $$('#escTabs button').forEach(b=>{const on=b.dataset.k===k;b.setAttribute('aria-selected',on);b.setAttribute('aria-pressed',on)});}
+$$('#escTabs button').forEach(b=>b.addEventListener('click',()=>showEsc(b.dataset.k)));showEsc('lever');
+
+/* parts */
+const PARTROWS=[['NH71 gilt skeletonised','The engine. 27.4 mm, 5.32 mm thick, no date','S$185'],['NMK904 case, polished gold','SKX-style case made for the NH family','S$95'],['Slim sapphire caseback, gold','Shows the rotor. One is enough','S$49'],['SKX007 crown, polished gold','Stem gets cut to fit, step 5','S$34'],['Sub bezel, polished','','S$49'],['Chapter ring, polished gold','The Garrick-true route','S$26'],['Syringe hands, blue skeleton','Hour, minute, central seconds','S$32'],['Lattice skeleton dial, blue','Only if you pick the dial route','S$49'],['Flat sapphire crystal NMK304, clear AR','Easy to forget; my first cart missed it','S$49']];
+$('#partRows').innerHTML=PARTROWS.map(r=>`<tr><td><b class="cond" style="font-size:17px">${r[0]}</b></td><td>${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('')+`<tr><td><b class="cond" style="font-size:17px">Total, chapter-ring route</b></td><td>Without the dial and duplicate caseback</td><td class="n" id="ptotal"></td></tr>`;
+function dialNote(){const ring=document.querySelector('input[name=dial]:checked').value==='ring';const t=PARTROWS.reduce((s,r)=>s+(+r[2].slice(2)),0)-(ring?49:26);
+ $('#ptotal').textContent='S$'+t;$('#ptotal').previousElementSibling.textContent=ring?'Without the dial':'Without the chapter ring';
+ $('#ptotal').closest('tr').firstElementChild.firstElementChild.textContent=ring?'Total, chapter-ring route':'Total, dial route';
+ $('#dialNote').textContent=ring?'Total drops S$49: no dial needed.':'Total drops S$26: the dial replaces the chapter ring.';}
+$$('input[name=dial]').forEach(r=>r.addEventListener('change',dialNote));dialNote();
+
+/* steps */
+const STEPS=[
+['Practise first','Strip and rebuild the ST3600K','Take it apart and rebuild it twice, with the ETA 6497-2 guide as the parts map and the Case & Caliber strip-down beside you. Photograph every stage. Expect the yoke spring to ping; everyone loses one. Touch the NH71 only once the practice movement runs again.'],
+['Set up','Bench discipline','Mat down, finger cots on, 5× loupe, parts tray, Rodico to hand. Clean hands, no food or drink. Work over a shallow tray: a dropped screw on the floor is gone.'],
+['Check the movement','The NH71 out of its holder','Wind it about 20 turns. Listen; watch the balance and the seconds hand. If you have a timegrapher app, log a baseline rate now, before casing.'],
+['Chapter ring, no dial','The Garrick-true fit','Fit the polished-gold chapter ring to the NMK904. The gilt movement is the dial. Check the ring sits flat and clears the hand stack.'],
+['Case the movement','Into the NMK904','Movement holder ring on, movement in, clamps per the NH7 guide. Check crown-tube alignment before any stem work. Movement Bench\'s 3D NH35 guide is the visual double-check: same family, same casing logic.'],
+['Cut and fit the stem','Little, test, repeat','Measure protrusion, cut 1 mm, file flat, test. Then 0.5 mm or less at a time. Grease lightly, fit the gold crown, and check winding and setting in both positions.'],
+['Fit the hands','The nerve step','Protect the movement face. Hour hand to 12, then minute to 12, pressed with the Ø1.5 and Ø1.0 tips, then seconds with Ø0.4. Check they\'re parallel under the loupe and turn through 12 hours looking for fouling.'],
+['Crystal, bezel, caseback','Close it up','Press the flat sapphire with even pressure, gasket seated. Fit the bezel, then the one caseback with greased gaskets. Without a pressure test, make no water-resistance claim.'],
+['Strap, regulate, wear','Grey suede, 22 mm','Spring bars in, strap on, gold buckle. Wear it a week, log the rate daily, then regulate towards 0 to +10 s/day with the calculator below.']];
+let done=store.get('wfs-steps',[]);
+function drawSteps(){$('#steps').innerHTML=STEPS.map((s,i)=>`<details ${i===0?'open':''}><summary><span class="num">${i}</span><span><span class="t">${s[1]}</span><span class="k">${s[0]}</span></span><span class="done">${done.includes(i)?'Done':''}</span></summary><div><p>${s[2]}</p><label class="small" style="display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer"><input type="checkbox" data-i="${i}" ${done.includes(i)?'checked':''} style="width:20px;height:20px;accent-color:var(--blue)"> I've done this step</label></div></details>`).join('');
+ $('#stepCount').textContent=`${done.length} of ${STEPS.length} steps done.`;
+ $$('#steps input').forEach(c=>c.addEventListener('change',()=>{const i=+c.dataset.i;done=c.checked?[...new Set([...done,i])]:done.filter(x=>x!==i);store.set('wfs-steps',done);
+  c.closest('details').querySelector('.done').textContent=c.checked?'Done':'';$('#stepCount').textContent=`${done.length} of ${STEPS.length} steps done.`}));}
+drawSteps();
+
+/* library */
+const BOOKS=[
+['Modern Methods in Horology','Grant Hood, 1904','start classic','Start here. Written for young watchmakers: wheels and pinions, balance staffs, jewelling, mainsprings and escapements, in plain order. The most practical classic for a first build.',[['Read full text','https://archive.org/stream/modernmethodsinh00hood/modernmethodsinh00hood_djvu.txt'],['Archive.org page','https://archive.org/details/modernmethodsinh00hood']]],
+['Seiko NH7 Technical Guide','SII / Time Module, NH70A/71A/72A','start tech','The key document for this build: specs, disassembly and reassembly figures 1–58, parts codes, oils. Confirms NH70/71/72 differ only in finish.',[['Open PDF','https://watch-help.ru/upload/iblock/e7a/v8iy2x4v1pqlx2b8zij8pt2d37eg727r/NH70_TG.pdf']]],
+['Movement Bench','Interactive 3D guides and timegrapher','start web','The visual companion the old books can\'t be: 3D service guides for NH35/36/34 and ST36, plus a free online timegrapher. Pair it with Hood.',[['Open Movement Bench','https://movementbench.com/request']]],
+['Seiko NH3 Technical Guide','SII, NH35/36, v02 and v03','tech','The base the NH71 is built on, same 27.4 mm footprint. Specs, strip and rebuild, parts and oiling. v03 (via Cousins UK) adds the NH34 GMT.',[['NH3 guide v02','https://assets.zyrosite.com/JQVyFeNX0dyRWP93/nh36_tg-XYv2UPU1Q9d7IhdI.pdf'],['v03 with NH34','https://www.cousinsuk.com/pdf/skus/9272_nh34m.pdf']]],
+['ETA 6497-2 Technical Communication','ETA SA, 24 pages and spare parts','tech','The parts map for the ST3600 practice movement: exploded diagrams and a full spare-parts list. Names and positions match the ST3600; part numbers don\'t.',[['Open PDF','https://portal.eta.ch/en/technicaldocuments/index/pdf/id/1632/']]],
+['Watch and Clock Escapements','The Keystone, 1904','start classic','The best escapement reference here: lever, cylinder and chronometer in depth, with about 200 illustrations. Read it with the escapement lab.',[['Download PDF','https://archive.org/download/watchclockescape00phil/watchclockescape00phil.pdf']]],
+['The Watch and Clockmakers\' Handbook','F. J. Britten, 1881','classic','The standard 19th-century bench dictionary: tools, materials, mechanisms, escapements. Look things up in it; don\'t read it cover to cover.',[['Download PDF','https://archive.org/download/watchclockmaker00britgoog/watchclockmaker00britgoog.pdf']]],
+['The Watchmakers\' Hand Book','Claudius Saunier, ed. Abbott, 1894','classic','A workshop companion: arithmetic, materials, tools, repairing and examining watches.',[['Read on Gutenberg','https://www.gutenberg.org/cache/epub/76850/pg76850-images.html'],['Ebook page','https://www.gutenberg.org/ebooks/76850']]],
+['Treatise on Modern Horology','Claudius Saunier, 1880s, 960 pages','classic','The deep theory: mechanics, gearing, escapements, balances, working metals. 55 MB; see the note below.',[['Open PDF','http://rexresearch1.com/Horology/Treatise%20on%20modern%20horology%20in%20theory%20and%20practice.pdf']]],
+['Watch and Clock Making','David Glasgow, 1885','classic','The British Horological Institute\'s textbook for technical classes. Clear, systematic, the apprentice bible of its day.',[['Archive.org','https://archive.org/details/watchclockmaking00glas'],['Other scan','https://archive.org/details/watchandclockma00glasgoog']]],
+['A Rudimentary Treatise on Clock and Watch Making','E. B. Denison, 1850','classic','By the designer of the Westminster clock\'s gravity escapement. The oldest book here, still sharp on first principles.',[['Read full text','https://archive.org/stream/arudimentarytre00grimgoog/arudimentarytre00grimgoog_djvu.txt']]],
+['The American Watchmaker and Jeweler','Henry G. Abbott, 1898','classic','An A–Z encyclopedia with hundreds of formulas and 288 engravings of the American tools of the day. Dip in by letter.',[['Download PDF','https://archive.org/download/americanwatchmak00abbo/americanwatchmak00abbo.pdf'],['Archive.org','https://archive.org/details/americanwatchma00hazlgoog']]],
+['Clocks and Watches','George L. Overton, 1922','classic','The shortest, friendliest overview, from water clocks to chronometers. A good evening read before the heavy books.',[['Read full text','https://archive.org/stream/clockswatches00overuoft/clockswatches00overuoft_djvu.txt']]],
+['How to case an NH35 and cut the stem','Hands-On Watch','web','Stem release, cutting 1 mm then 0.5 mm, movement ring, test fits. Read it before step 5.',[['Read guide','https://www.handson.watch/guides/nh35-casing']]],
+['Seiko NH71A spec page','Caliber Corner','web','27.4 mm, 5.32 mm, 24 jewels, lift angle 53°, Diashock, crown positions, about 55 turns to full wind.',[['Read','https://calibercorner.com/seiko-caliber-nh71/']]],
+['NH71 skeleton guide and build','Nomods','web','Confirms NH70/71/72 are one specification, and warns that "NH71.5" is not a real calibre. Case-fit notes for skeleton builds.',[['Read','https://nomods.co/blogs/news/how-to-build-a-nh71-5-custom-watch-movement']]],
+['Regulate an NH35 or NH36','Rotate Watches','web','Regulator arm, F faster and S slower, target 0 to +10 s/day, healthy amplitude 250–310°.',[['Read','https://rotatewatches.com/blogs/blog/how-to-regulate-nh35-or-nh36-movement']]],
+['ST3600 manuals and walkthroughs','Sea-Gull, Case & Caliber','web','The ST3600 manual plus a 6497 strip-down photographed on an ST3600. Mind the yoke spring on first reassembly.',[['ST3600 manual','https://manuals.plus/asin/B0F1YBW8QJ.pdf'],['Strip-down','https://caseandcaliber.com/eta-6497-disassembly/']]]];
+const FIL=[['all','All 18'],['start','Start here'],['tech','Technical guides'],['classic','Classic books'],['web','Web guides']];
+let lf=store.get('wfs-lib','all');
+$('#libFilters').innerHTML=FIL.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="false">${l}</button>`).join('');
+function drawLib(){const list=BOOKS.filter(b=>lf==='all'||b[2].includes(lf));
+ const cards=list.map(b=>`<article class="book"><span class="by">${b[1]}</span><h3>${b[0]}</h3><p>${b[3]}</p><div class="links">${b[4].map(([t,u])=>`<a href="${u}" rel="noopener">${t}</a>`).join('')}</div></article>`);
+ if(lf==='all'&&cards.length>6)cards.splice(6,0,'<aside class="ad" data-ad="inLibrary" aria-label="Advertisement"></aside>');
+ $('#lib').innerHTML=cards.join('');$$('#libFilters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===lf));fillAds();}
+$$('#libFilters button').forEach(b=>b.addEventListener('click',()=>{lf=b.dataset.f;store.set('wfs-lib',lf);drawLib()}));
+
+/* regulate */
+function rate(){const v=+$('#rate').value;$('#rateOut').textContent=(v>0?'+':v<0?'−':'')+Math.abs(v)+' s/day';
+ const pct=x=>(x+60)/120*100;$('#gTarget').style.cssText=`left:${pct(0)}%;width:${pct(10)-pct(0)}%`;$('#gMark').style.left=pct(v)+'%';
+ $('#rateAdvice').textContent=v>40?'Fast and outside spec. Check for magnetism first, then nudge the regulator towards S a fraction at a time.':v>10?'Fast but in spec. Nudge towards S in tiny steps and re-measure after each one.':v>=0?'In the target zone. Leave it alone: chasing the last second is how beginners bend hairsprings.':v>=-20?'Slow but in spec. Nudge towards F in tiny steps.':'Slow and outside spec. Check amplitude and cleanliness first: low amplitude is a service problem, not a regulator one.';}
+$('#rate').addEventListener('input',rate);rate();
+
+/* Bench Index */
+const AX=[['Craft',25],['Scarcity',20],['Mechanism',20],['Access',15],['Temperature',10],['Spread',10]];
+$('#axes').innerHTML=AX.map(([n,w])=>`<div><span>${n}</span><i style="width:${w*4}%"></i><span>${w}</span></div>`).join('');
+if(SITE.benchIndexUrl){const a=$('#biLink');a.href=SITE.benchIndexUrl;a.textContent='See the Bench Index';a.rel='noopener'}
+
+/* email signup (Kit) */
+$('#kitForm').addEventListener('submit',e=>{const em=$('#email'),msg=$('#kitMsg');
+ if(!em.value||!em.checkValidity()){e.preventDefault();msg.textContent='Enter an email address like name@example.com.';em.focus();return}
+ if(SITE.kitFormId){const f=e.target;f.action=`https://app.kit.com/forms/${SITE.kitFormId}/subscriptions`;f.method='post';msg.textContent='Sending…';return}
+ e.preventDefault();msg.textContent='Preview only: signups go live once the Kit form ID is added to the site settings.';});
+
+/* ads: AdSense when configured, otherwise a house ad for the newsletter */
+let adsLoaded=false;
+function loadAdsense(){if(adsLoaded||!SITE.adsenseClient)return;adsLoaded=true;const s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+SITE.adsenseClient;document.head.appendChild(s);}
+const adObs=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;adObs.unobserve(en.target);loadAdsense();try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}),{rootMargin:'400px'});
+function fillAds(){$$('.ad:not([data-filled])').forEach(a=>{a.dataset.filled=1;const id=SITE.adSlots[a.dataset.ad];
+ if(SITE.adsenseClient&&id){a.innerHTML=`<div class="lbl">Advertisement</div><div class="slot"><ins class="adsbygoogle" data-ad-client="${SITE.adsenseClient}" data-ad-slot="${id}" data-ad-format="auto" data-full-width-responsive="true"></ins></div>`;adObs.observe(a.querySelector('ins'));}
+ else a.innerHTML=`<div class="lbl">From this site</div><div class="slot"><div class="house"><p>Get each build entry, and the Bench Index, by email.</p><a class="btn p" href="#follow">Follow the build</a></div></div>`;});}
+drawLib();fillAds();
+}
+</script>
+</body>
+</html>
