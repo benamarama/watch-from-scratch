@@ -82,7 +82,7 @@ pre,.scroll{overflow-x:auto}
 </style>
 <section class="band" id="top" style="padding-top:clamp(20px,3vw,40px)"><div class="in hero">
 <div>
-<p class="small" style="margin-bottom:10px">A build diary · Garrick S3 is the reference, an NH71 is the engine</p>
+<p class="small" style="margin-bottom:10px">A build diary · an open-worked skeleton watch with an NH71 inside</p>
 <h1>Building my first watch, by hand</h1>
 <p class="lead">No kit shaken together. A gilt skeleton movement, a polished-gold case, a fixed build order and 170 years of free watchmaking books open on the bench. I'm logging every step so you can build one too.</p>
 <div class="row"><a class="btn p" href="#sequence">See the build order</a><a class="btn" href="#library">Open the library</a></div>
@@ -177,7 +177,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
 <div>
 <div class="decision">
 <h3>The one open decision: dial or chapter ring?</h3>
-<label><input type="radio" name="dial" value="ring" checked><span><b class="cond" style="font-size:18px">Chapter ring only</b><br>No dial. The gilt movement is the face, the closest look to a Garrick S3. This is my pick.</span></label>
+<label><input type="radio" name="dial" value="ring" checked><span><b class="cond" style="font-size:18px">Chapter ring only</b><br>No dial. The gilt movement is the face: the classic fully open skeleton look. This is my pick.</span></label>
 <label><input type="radio" name="dial" value="dial"><span><b class="cond" style="font-size:18px">Blue lattice dial</b><br>Better contrast and easier to read, but it hides most of the gilt you paid extra for.</span></label>
 <p class="small" id="dialNote" style="margin:6px 0 0"></p>
 </div>
@@ -435,7 +435,7 @@ function showEsc(k){const e=ESC.find(x=>x.k===k);
 $$('#escTabs button').forEach(b=>b.addEventListener('click',()=>showEsc(b.dataset.k)));showEsc('lever');
 
 /* parts */
-const PARTROWS=[['NH71 gilt skeletonised','The engine. 27.4 mm, 5.32 mm thick, no date','S$185'],['NMK904 case, polished gold','SKX-style case made for the NH family','S$95'],['Slim sapphire caseback, gold','Shows the rotor. One is enough','S$49'],['SKX007 crown, polished gold','Stem gets cut to fit, step 5','S$34'],['Sub bezel, polished','','S$49'],['Chapter ring, polished gold','The Garrick-true route','S$26'],['Syringe hands, blue skeleton','Hour, minute, central seconds','S$32'],['Lattice skeleton dial, blue','Only if you pick the dial route','S$49'],['Flat sapphire crystal NMK304, clear AR','Easy to forget; my first cart missed it','S$49']];
+const PARTROWS=[['NH71 gilt skeletonised','The engine. 27.4 mm, 5.32 mm thick, no date','S$185'],['NMK904 case, polished gold','SKX-style case made for the NH family','S$95'],['Slim sapphire caseback, gold','Shows the rotor. One is enough','S$49'],['SKX007 crown, polished gold','Stem gets cut to fit, step 5','S$34'],['Sub bezel, polished','','S$49'],['Chapter ring, polished gold','The full-skeleton route','S$26'],['Syringe hands, blue skeleton','Hour, minute, central seconds','S$32'],['Lattice skeleton dial, blue','Only if you pick the dial route','S$49'],['Flat sapphire crystal NMK304, clear AR','Easy to forget; my first cart missed it','S$49']];
 $('#partRows').innerHTML=PARTROWS.map(r=>`<tr><td><b class="cond" style="font-size:17px">${r[0]}</b></td><td>${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('')+`<tr><td><b class="cond" style="font-size:17px">Total, chapter-ring route</b></td><td>Without the dial and duplicate caseback</td><td class="n" id="ptotal"></td></tr>`;
 function dialNote(){const ring=document.querySelector('input[name=dial]:checked').value==='ring';const t=PARTROWS.reduce((s,r)=>s+(+r[2].slice(2)),0)-(ring?49:26);
  $('#ptotal').textContent='S$'+t;$('#ptotal').previousElementSibling.textContent=ring?'Without the dial':'Without the chapter ring';
@@ -448,7 +448,7 @@ const STEPS=[
 ['Practise first','Strip and rebuild the ST3600K','Take it apart and rebuild it twice, with the ETA 6497-2 guide as the parts map and the Case & Caliber strip-down beside you. Photograph every stage. Expect the yoke spring to ping; everyone loses one. Touch the NH71 only once the practice movement runs again.'],
 ['Set up','Bench discipline','Mat down, finger cots on, 5× loupe, parts tray, Rodico to hand. Clean hands, no food or drink. Work over a shallow tray: a dropped screw on the floor is gone.'],
 ['Check the movement','The NH71 out of its holder','Wind it about 20 turns. Listen; watch the balance and the seconds hand. If you have a timegrapher app, log a baseline rate now, before casing.'],
-['Chapter ring, no dial','The Garrick-true fit','Fit the polished-gold chapter ring to the NMK904. The gilt movement is the dial. Check the ring sits flat and clears the hand stack.'],
+['Chapter ring, no dial','The full-skeleton fit','Fit the polished-gold chapter ring to the NMK904. The gilt movement is the dial. Check the ring sits flat and clears the hand stack.'],
 ['Case the movement','Into the NMK904','Movement holder ring on, movement in, clamps per the NH7 guide. Check crown-tube alignment before any stem work. Movement Bench\'s 3D NH35 guide is the visual double-check: same family, same casing logic.'],
 ['Cut and fit the stem','Little, test, repeat','Measure protrusion, cut 1 mm, file flat, test. Then 0.5 mm or less at a time. Grease lightly, fit the gold crown, and check winding and setting in both positions.'],
 ['Fit the hands','The nerve step','Protect the movement face. Hour hand to 12, then minute to 12, pressed with the Ø1.5 and Ø1.0 tips, then seconds with Ø0.4. Check they\'re parallel under the loupe and turn through 12 hours looking for fouling.'],
