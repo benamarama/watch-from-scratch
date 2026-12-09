@@ -17,3 +17,9 @@ Static site: `index.html` plus `media/`. Deploys as-is to Vercel (no build step)
 ## 3. Before publishing
 - Add your own bench photo in the "What I bought" placeholder.
 - Clear the ads income with compliance (outside business activity), per the Buy-Side Rule doc.
+
+## Media (v2, Dec 2026)
+- `media/hero-loop.mp4`, `media/diy-film.mp4`, `media/{hero,flatlay,tweezers,hands,finished}.jpg` were generated with Sogni AI (images: z-image turbo; video: LTX 2.5 image-to-video; narration: Qwen3 TTS; music: MiniMax Music 3). They are labelled on the page as illustrative. Replace them with real bench footage as the build happens; keep the file names and the page picks them up.
+- Source files and the film's edit parts live outside the repo in `~/Documents/wfs-assets`.
+- Logo: `brand/mark-light.svg`, `brand/mark-dark.svg`, `brand/favicon.svg` — a balance wheel half made in gilt, half still a pencil construction line.
+- Fonts are self-hosted in `fonts/` (Archivo variable, Newsreader; SIL Open Font License).
