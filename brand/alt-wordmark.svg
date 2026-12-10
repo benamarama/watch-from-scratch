@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 86" role="img" aria-label="Watch from Scratch wordmark">
+  <text x="0" y="38" fill="#1a1612" font-family="Georgia, 'Times New Roman', serif" font-size="34" letter-spacing="-0.5">Watch</text>
+  <text x="108" y="38" fill="#8a6424" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="32">from</text>
+  <text x="178" y="38" fill="#1a1612" font-family="Georgia, 'Times New Roman', serif" font-size="34" letter-spacing="-0.5">Scratch</text>
+  <line x1="0" y1="58" x2="168" y2="58" stroke="#1a1612" stroke-width="1"/>
+  <line x1="176" y1="58" x2="292" y2="54" stroke="#8a6424" stroke-width="1.4"/>
+  <circle cx="300" cy="53" r="3.2" fill="#9c1c3a"/>
+</svg>
